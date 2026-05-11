@@ -1,0 +1,35 @@
+@startuml
+skinparam style strictuml
+title Diagrama de Seqüència: Caixer Automàtic
+
+actor Usuari
+participant "Interfície Caixer" as UI
+participant "Sistema Bancari" as Bank
+
+Usuari -> UI : introduirTargeta()
+activate UI
+
+UI -> Bank : validarTargeta()
+activate Bank
+return EsValida
+deactivate Bank
+
+UI -->> Usuari : demanarPIN
+deactivate UI
+
+alt demanarPIN = true
+    Usuari -> UI : introduirPIN(pin)
+    activate UI
+    UI -> Bank : validarPIN(pin)
+    activate Bank
+    return pinCorrecte
+    return mostrarMenu
+    deactivate Bank
+    deactivate UI
+else else
+    UI -> Usuari : mostrarError("Targeta no vàlida")
+end
+
+
+
+@enduml

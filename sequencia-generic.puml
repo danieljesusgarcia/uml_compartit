@@ -1,0 +1,30 @@
+@startuml
+skinparam style strictuml
+
+participant "usr: Usuari" as O1
+participant "s: Sistema" as O2
+participant "e: Element" as O3
+
+O1 -> O2 : 1: Missatge Síncron
+activate O2
+
+return 2: Missatge Retorn
+deactivate O2
+
+O1 ->> O2 : 3: Missatge Asíncron
+activate O2
+deactivate O2
+
+create O3
+O1 -->> O3 : <<create>> 4: CrearElement
+
+alt cas valor = 3
+O1 -> O3 : <<destroy>> 5: Treure element
+activate O3
+destroy O3
+
+else else
+
+end
+
+@enduml

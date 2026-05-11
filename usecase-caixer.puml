@@ -1,0 +1,39 @@
+@startuml
+
+Actor Usuari
+Actor Client
+Actor Tècnic
+Actor "Servidor Banc" as ServidorBanc
+Usuari<|--Client
+Usuari<|--Tècnic
+
+
+Rectangle "Caixer Automàtic" {
+  useCase Login as "Login
+    --
+    extension points
+    3 intents fallits"
+  (Retenir Targeta)
+  (Transacció Bancària)
+  (Aturar Sistema)
+  (Informe Estat)
+  (Imprimir Justificant)
+  (Ingressar)
+  (Treure Diners)
+  (Consultar Saldo)
+}
+(Login) -- Usuari
+(Login)<..(Retenir Targeta) : <<extend>>
+(Transacció Bancària) -- Client
+(Login) <.. (Transacció Bancària) : <<include>>
+(Imprimir Justificant) <.. (Transacció Bancària) : <<include>>
+(Transacció Bancària) -- ServidorBanc
+(Transacció Bancària) <.. (Ingressar) : <<extend>>
+(Transacció Bancària) <.. (Treure Diners) : <<extend>>
+(Transacció Bancària) <.. (Consultar Saldo) : <<extend>>
+(Ingressar) <.. (Consultar Saldo) : <<extend>>
+(Treure Diners) <.. (Consultar Saldo) : <<extend>>
+(Informe Estat)--Tècnic
+(Aturar Sistema) -- Tècnic
+
+@enduml

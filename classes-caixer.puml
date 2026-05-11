@@ -1,0 +1,39 @@
+@startuml
+top to bottom direction
+
+Class CompteCorrent{
+  +IBAN: String
+  +consultarSaldo(): Double
+  +ingressar(import: Double): void
+  +treure(import: Double): void
+}
+Class Targeta {
+  +numTargeta: String
+  +PIN: String
+  +validarPIN(PIN: String): Boolean
+  +canviarPIN(PIN: String): void
+}
+Class Usuari{
+  +id: String
+  +nom: String
+}
+Class Client{
+  +oficina: String
+}
+Class Tècnic{
+  +departament: String
+}
+Class Transacció{
+  +data: Date
+  +motiu: String
+  
+}
+
+Usuari <|-- Client
+Usuari <|-- Tècnic
+Client "1..*" -- "0..*" CompteCorrent : té >
+CompteCorrent "1" o-- "0..*" Targeta : vinculada a <
+Transacció "0..*" --o "1" CompteCorrent: afecta >
+Transacció "0..*" --o "0..1" Targeta: utilitza >
+
+@enduml
