@@ -32,8 +32,8 @@ Class Transacció{
 Usuari <|-- Client
 Usuari <|-- Tècnic
 Client "1..*" -- "0..*" CompteCorrent : té >
-CompteCorrent "1" o-- "0..*" Targeta : vinculada a <
-Transacció "0..*" --o "1" CompteCorrent: afecta >
-Transacció "0..*" --o "0..1" Targeta: utilitza >
+CompteCorrent "1" -- "0..*" Targeta : vinculada a <
+Transacció "0..*" -- "1" CompteCorrent: afecta >
+Transacció "0..*" -- "0..1" Targeta: utilitza >
 
 @enduml
